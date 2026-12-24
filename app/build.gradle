@@ -46,6 +46,8 @@ android {
             minifyEnabled = true
             shrinkResources = true
             debuggable = false
+            // Fork: its own app ID, so "Time" installs next to upstream's Clock instead of clashing with its signature.
+            applicationIdSuffix = ".time"
             manifestPlaceholders = [appName: "@string/app_label"]
             if (keystorePropertiesFile.exists()) {
                 signingConfig = signingConfigs.findByName("release")
